@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>اكشفي وتعرفني</title>
+<meta name="claude:search" content="لعبة كروت عربية للبنات، من لاعبتين إلى ست على جهاز واحد، تبدأ بصفحة ترحيب بفيونكة وورود. تكشف كل لاعبة كرتًا مقلوبًا بدورها فتجد سؤالًا أو تحديًا أو اعترافًا أو قصة أو سالفة بنات، ويمكن إضافة كروت خاصة. ألوانها كلها وردية وظهور الكروت بنقش مثلثات، وهي من نوع كروت الأسئلة والتحديات (truth or dare).">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#ff9ec7;--ink:#4d0729;--paper:#fff3f8;--soft:#ffc9e0}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Noto Naskh Arabic",Amiri,serif;overflow-x:clip}
+h1,h2{font-family:Amiri,serif;line-height:1.2;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{font-weight:700;min-height:44px;border:0;border-radius:12px;padding:6px 16px;cursor:pointer;background:var(--soft);touch-action:manipulation}
+button.main{background:var(--ink);color:var(--paper)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+input,select,textarea{border:2px solid var(--ink);border-radius:12px;background:var(--paper);padding:6px 12px;min-height:46px;width:100%}
+[hidden]{display:none!important}
+.wrap{max-width:640px;min-height:100%;margin:auto;padding:20px 16px 28px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="back" viewBox="0 0 100 140">
+    <rect width="100" height="140" fill="#4d0729"/>
+    <rect x="6" y="6" width="88" height="128" rx="5" fill="#e0357f"/>
+    <g id="sadu"><path d="M6 32l11-14 11 14 11-14 11 14 11-14 11 14 11-14 11 14z" fill="#fff3f8"/><path d="M6 34h88v5H6z" fill="#4d0729"/><path d="M6 41l11 12 11-12 11 12 11-12 11 12 11-12 11 12 11-12z" fill="#ffa3ca"/></g>
+    <use href="#sadu" transform="rotate(180 50 70)"/>
+    <path d="M50 52l17 18-17 18-17-18z" fill="#fff3f8"/><path d="M50 60l9 10-9 10-9-10z" fill="#4d0729"/><circle cx="50" cy="70" r="3" fill="#ffa3ca"/>
+  </symbol>
+</svg>
+
+<style>
+#hello{position:fixed;inset:0;z-index:5;background:#ffb3d3;overflow:hidden auto;display:grid;place-items:center;padding:20px}
+#hello>svg{position:absolute;top:0;left:0}
+#hello>.wave{width:100%;height:21vh}
+#hello>.corner{width:min(100%,520px);overflow:visible}
+#hello>.low{top:auto;bottom:0;left:auto;right:0}
+#petals{position:absolute;inset:0;overflow:hidden}
+.hi{position:relative;width:min(100%,360px);text-align:center}
+.hi .bow{position:relative;z-index:1;display:block;width:240px;margin:0 auto -46px}
+.hi div{background:var(--paper);border-radius:26px;padding:62px 22px 26px;box-shadow:0 0 0 7px #ffc9e0,0 0 0 9px #e0357f,0 16px 0 5px #c2185f33}
+.hi h1{font-size:clamp(46px,14vw,58px);color:#c2185f}
+.hi p{margin:8px 0 20px;font-size:19px}
+.hi button{width:100%;min-height:56px;font-size:21px;background:#c2185f;color:var(--paper)}
+.petal{position:absolute;top:0;width:13px;height:20px;border-radius:50%;background:var(--paper);animation:fall 13s linear infinite}
+@keyframes fall{from{transform:translate(0,-60px) rotate(0)}to{transform:translate(50px,105vh) rotate(320deg)}}
+</style>
+<section id="hello">
+  <svg class="wave" viewBox="0 0 400 170" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h400v120Q300 190 200 130T0 160z" fill="#ff9ec7"/></svg>
+  <svg class="wave low" viewBox="0 0 400 170" preserveAspectRatio="none" aria-hidden="true"><path d="M0 170h400V20q-100-40-200 10T0 10z" fill="#ff8fbd"/></svg>
+  <div id="petals" aria-hidden="true"></div>
+  <svg class="corner" viewBox="0 0 390 170" aria-hidden="true">
+    <defs><g id="rose"><ellipse id="pt" cy="-19" rx="15" ry="20"/><use href="#pt" transform="rotate(72)"/><use href="#pt" transform="rotate(144)"/><use href="#pt" transform="rotate(216)"/><use href="#pt" transform="rotate(288)"/></g></defs>
+    <g transform="translate(38 60) scale(1.7) rotate(0)"><use href="#rose" fill="#e0357f"/><circle r="7" fill="#ffa3ca" stroke="#fff3f8" stroke-width="2"/></g><g transform="translate(112 34) scale(1.05) rotate(30)"><use href="#rose" fill="#ffd9e8"/><circle r="7" fill="#ffa3ca" stroke="#fff3f8" stroke-width="2"/></g><g transform="translate(28 140) scale(0.8) rotate(0)"><use href="#rose" fill="#c2185f"/><circle r="7" fill="#ffa3ca" stroke="#fff3f8" stroke-width="2"/></g><g transform="translate(358 40) scale(1.25) rotate(12)"><use href="#rose" fill="#ffd9e8"/><circle r="7" fill="#ffa3ca" stroke="#fff3f8" stroke-width="2"/></g>
+  </svg>
+  <svg class="corner low" viewBox="0 0 390 170" aria-hidden="true"><g transform="translate(352 104) scale(2) rotate(20)"><use href="#rose" fill="#e0357f"/><circle r="7" fill="#ffa3ca" stroke="#fff3f8" stroke-width="2"/></g><g transform="translate(276 134) scale(1.25) rotate(0)"><use href="#rose" fill="#ffd9e8"/><circle r="7" fill="#ffa3ca" stroke="#fff3f8" stroke-width="2"/></g><g transform="translate(32 122) scale(1.5) rotate(40)"><use href="#rose" fill="#c2185f"/><circle r="7" fill="#ffa3ca" stroke="#fff3f8" stroke-width="2"/></g></svg>
+  <article class="hi">
+    <svg class="bow" viewBox="0 0 240 130" aria-hidden="true">
+      <path d="M108 62Q82 92 62 126l24-6 12 10q8-36 24-62z" fill="#c2185f"/><path d="M132 62q26 30 46 64l-24-6-12 10q-8-36-24-62z" fill="#a81353"/>
+      <path d="M120 58C88 8 34-8 16 14S20 98 48 98s56-18 72-40z" fill="#f0508f"/><path d="M120 58c32-50 86-66 104-44s-4 84-32 84-56-18-72-40z" fill="#e0357f"/>
+      <path d="M116 58C92 34 60 26 46 36s-6 38 12 40 42-6 58-18z" fill="#a81353"/><path d="M124 58c24-24 56-32 70-22s6 38-12 40-42-6-58-18z" fill="#8d0f46"/>
+      <path d="M28 18C44 4 78 14 100 38 72 20 48 14 28 18z" fill="#ff9ec7"/><rect x="101" y="38" width="38" height="42" rx="15" fill="#f0508f"/><path d="M110 44q-4 14 0 30" fill="none" stroke="#ff9ec7" stroke-width="5" stroke-linecap="round"/>
+    </svg>
+    <div><h1>أهلين يا شهوده</h1><p>كروتك جاهزة. جمّعي البنات وخلّي السوالف تبدأ.</p><button id="enter">يلا نلعب</button></div>
+  </article>
+</section>
+
+<style>
+.fan{position:relative;height:210px;margin:4px 0 6px}
+.fan svg{position:absolute;top:22px;left:50%;width:118px;height:165px;margin-left:-59px;border-radius:12px;transform-origin:50% 130%;box-shadow:0 5px 0 #4d072944}
+.fan svg:nth-child(1){transform:rotate(-26deg)}.fan svg:nth-child(2){transform:rotate(-13deg)}
+.fan svg:nth-child(3){transform:rotate(26deg)}.fan svg:nth-child(4){transform:rotate(13deg)}
+#setup h1{font-size:clamp(40px,12vw,52px);text-align:center}
+#setup>p{text-align:center;margin:2px auto 18px;max-width:38ch}
+#setup h2{font-size:25px;margin:22px 0 8px}
+.pl{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px;margin-bottom:8px}
+.pl button{padding:0;font-size:22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{background:transparent;box-shadow:inset 0 0 0 2px var(--ink)}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+#setup .main{width:100%;font-size:21px;min-height:56px;margin-top:22px}
+#msg{min-height:1.6em;font-weight:700;text-align:center;margin:6px 0 0}
+.add{display:grid;gap:8px;margin-top:8px}
+#mine{list-style:none;margin:10px 0 0;padding:0}
+#mine li{display:flex;align-items:center;gap:10px;border-top:2px solid var(--soft);padding:6px 0}
+#mine span{flex:1;overflow-wrap:anywhere}
+</style>
+<main class="wrap" id="setup">
+  <div class="fan" aria-hidden="true"><svg><use href="#back"/></svg><svg><use href="#back"/></svg><svg><use href="#back"/></svg><svg><use href="#back"/></svg></div>
+  <h1>اكشفي وتعرفني</h1>
+  <p>كرت مقلوب، ووراه شي ما تعرفه عنك صديقاتك. اكشفي بدورك وجاوبي بصراحة.</p>
+  <button class="main" id="cont" style="margin:0" hidden>كمّلي الجولة السابقة</button>
+  <h2>مين بتلعب؟</h2>
+  <div id="players"></div>
+  <button id="addP">أضيفي لاعبة</button>
+  <h2>أنواع الكروت</h2>
+  <div class="chips" id="cats"></div>
+  <h2>الجو</h2>
+  <div class="chips" id="moods"></div>
+  <h2>كروتك الخاصة</h2>
+  <div class="add">
+    <textarea id="newText" rows="2" maxlength="200" placeholder="اكتبي سؤال أو تحدي من عندك"></textarea>
+    <select id="newCat" aria-label="نوع الكرت"></select>
+    <button id="addC">أضيفي الكرت</button>
+  </div>
+  <ul id="mine"></ul>
+  <button class="main" id="go">وزّعي الكروت</button>
+  <p id="msg" role="status"></p>
+</main>
+
+<style>
+#table header{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+#table header div{flex:1}
+#turn{font-size:30px}
+#left{font-size:15px}
+#grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#grid button{padding:0;background:none;border-radius:10px;aspect-ratio:5/7;transition:transform .15s}
+#grid button:active{transform:translateY(4px)}
+#grid svg{display:block;width:100%;height:100%;border-radius:10px;box-shadow:0 5px 0 #4d072944}
+#grid i{border:2px dashed #4d072966;border-radius:10px;aspect-ratio:5/7}
+#scores{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:18px;font-weight:700}
+#scores .on{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:3px}
+</style>
+<main class="wrap" id="table" hidden>
+  <header><div><h2 id="turn"></h2><span id="left"></span></div><button id="stop">إنهاء</button></header>
+  <div id="grid"></div>
+  <div id="scores"></div>
+</main>
+
+<style>
+#open{position:fixed;inset:0;background:#5e0a36;display:grid;place-items:center;padding:16px;overflow-y:auto;color:var(--paper)}
+.play{width:min(100%,380px);display:grid;gap:14px}
+.flip{perspective:1200px}
+.card{position:relative;min-height:min(58vh,440px);display:flex;flex-direction:column;border-radius:20px;background:var(--c);color:var(--t);padding:20px;animation:flip .45s ease-out}
+@keyframes flip{from{transform:rotateY(90deg) scale(.8)}to{transform:none}}
+.card header{display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.card h2{font-size:34px}
+.card p{flex:1;display:grid;align-content:center;margin:12px 0;font-size:24px;line-height:1.7;font-weight:600;overflow-wrap:anywhere}
+#timer{background:var(--t);color:var(--c);font-size:19px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.acts button{background:#8f1c57;color:var(--paper)}
+.acts #done{grid-column:1/-1;background:var(--paper);color:var(--ink);font-size:20px;min-height:54px}
+#open :focus-visible{outline-color:#ffa3ca}
+</style>
+<section id="open" role="dialog" aria-modal="true" aria-labelledby="cat" hidden>
+  <div class="play">
+    <div class="flip"><article class="card" id="card">
+      <header><h2 id="cat"></h2><span id="who"></span></header>
+      <p id="text"></p>
+      <button id="timer" hidden></button>
+    </article></div>
+    <div class="acts"><button id="done">تم</button><button id="skip"></button><button id="fav"></button></div>
+  </div>
+</section>
+
+<style>
+#end h1{font-size:46px}
+#rank{padding:0;list-style:none;margin:16px 0}
+#rank li{display:grid;grid-template-columns:6em minmax(0,1fr) auto;gap:12px;align-items:center;font-weight:700;margin-bottom:8px}
+#rank b{display:block;height:24px;background:var(--ink);border-radius:6px;min-width:6px}
+#favs{padding:0;list-style:none}
+#favs li{background:var(--paper);border-radius:14px;padding:12px 16px;margin-bottom:8px}
+#favs small{display:block;font-weight:700;font-size:14px}
+#end .main{width:100%;min-height:54px}
+</style>
+<main class="wrap" id="end" hidden>
+  <h1>خلصت الجولة</h1><p>الكروت اللي أكملتها كل لاعبة:</p>
+  <ul id="rank"></ul>
+  <div id="favBox"><h2>كروت تستاهل سوالف أطول</h2><ul id="favs"></ul></div>
+  <button class="main" id="again">جولة جديدة</button>
+</main>
+
+<script>
+{
+/* ============ الكروت ============
+   اللعبة بصيغة المؤنث: في [مذكر|مؤنث] و<مذكر|مؤنث> يظهر الثاني دائمًا، و{o} اسم اللاعبة الأخرى.
+   أول رقم: 1 خفيف، 2 أعمق. و@30 تضيف مؤقتًا بالثواني. */
+const CARDS = {
+  q: { name: 'سؤال', c: '#fff3f8', t: '#4d0729', list: `
+1 وش أكثر شي يضحكك مهما تكرر؟
+1 لو يومك فاضي بالكامل وبدون أي التزام، كيف [تقضيه|تقضينه]؟
+1 وش الأكلة اللي ترجعك لبيت أهلك من أول لقمة؟
+1 وش العادة الغريبة اللي [تسويها|تسوينها] وما ينتبه لها أحد؟
+1 وش آخر شي اشتريته و[كنت تدري|كنتِ تدرين] إنك ما تحتاجه؟
+1 مين الشخص اللي [تتصل|تتصلين] عليه أول ما يصير لك شي حلو؟
+1 وش الكلمة اللي [تكررها|تكررينها] كثير بدون ما [تحس|تحسين]؟
+2 وش الشي اللي [تتمنى|تتمنين] الناس يفهمونه عنك بدون ما [تشرح|تشرحين]؟
+2 متى آخر مرة [حسيت|حسيتي] إنك فخور[|ة] بنفسك؟
+2 وش يخليك [تثق|تثقين] بشخص، ووش يهدم ثقتك فيه؟
+2 لما [تزعل|تزعلين]، [تحتاج|تحتاجين] أحد يسمعك ولا يتركك لحالك؟
+2 وش النصيحة اللي [تعطيها|تعطينها] للناس وما [تطبقها|تطبقينها]؟
+2 وش تغير فيك خلال آخر سنتين؟
+2 وش أكثر شي [تخاف|تخافين] يفوتك في الحياة؟
+2 كيف [تعرف|تعرفين] إن شخص يهمك فعلًا؟` },
+  d: { name: 'تحدي', c: '#ff8fbd', t: '#4d0729', list: `
+1 [قلد|قلدي] طريقة كلام {o} لين <يضحك|تضحك>. @30
+1 [احك|احكي] عن يومك بدون ما [تستخدم|تستخدمين] كلمة «يعني» ولا «بس». @45
+1 [سمّ|سمّي] عشر مدن قبل ما يخلص الوقت. @20
+1 [خل|خلي] {o} <يضحك|تضحك> بدون لمس. @40
+1 [ارسم|ارسمي] {o} و[عينك مغمضة|عيونك مغمضة]، و[ورنا|ورينا] النتيجة. @45
+1 [تكلم|تكلمي] مثل مذيعة أخبار عن آخر شي أكلته. @30
+1 [قل|قولي] «خيط حرير على حيط خليل» خمس مرات بسرعة وبدون غلط. @20
+1 [مثل|مثلي] فيلم أو مسلسل بدون كلام، و{o} <يحزر|تحزر>. @60
+1 [وصف|وصفي] شي في الغرفة بدون ما [تسميه|تسمينه] لين ينعرف. @30
+2 [ناظر|ناظري] {o} في عيونه<|ا> بصمت. اللي تضحك أول تجاوب على سؤال من الثانية. @30
+2 [قل|قولي] ثلاث أشياء حلوة [لاحظتها|لاحظتيها] على {o}، وما ينفع شي عن الشكل. @45
+2 [أرسل|أرسلي] رسالة شكر لشخص له فضل عليك، الحين.
+2 [اسأل|اسألي] {o} سؤال كان في خاطرك من زمان.
+2 [اكتب|اكتبي] سطر واحد لنفسك بعد خمس سنين، و[اقرأه|اقرئيه] بصوت عالي. @60
+2 [اسمع|اسمعي] {o} دقيقة كاملة بدون أي مقاطعة، و[قل|قولي] بعدها وش فهمت[|ي]. @60` },
+  a: { name: 'اعتراف', c: '#c2185f', t: '#fff3f8', list: `
+1 [اعترف|اعترفي] بشي [تسويه|تسوينه] إذا كنت لحالك في البيت.
+1 [اعترف|اعترفي] بكذبة بيضاء [قلتها|قلتيها] هالشهر.
+1 [اعترف|اعترفي] بأغنية أو مسلسل [تحبه|تحبينه] و[تستحي تقول|تستحين تقولين].
+1 [اعترف|اعترفي] بهدية ما عجبتك و[مثلت|مثلتي] إنها عجبتك.
+1 [اعترف|اعترفي] بشي [تتهرب|تتهربين] منه من أسبوع.
+1 [اعترف|اعترفي] بآخر مرة [سويت|سويتي] نفسك [فاهم وأنت مو فاهم|فاهمة وأنتِ مو فاهمة].
+1 [اعترف|اعترفي] بأسخف سبب زعلت[|ي] عشانه.
+2 [اعترف|اعترفي] بأول انطباع [أخذته|أخذتيه] عن {o}، وهل تغير؟
+2 [اعترف|اعترفي] بشي [ندمت|ندمتي] إنك ما [قلته|قلتيه] في وقته.
+2 [اعترف|اعترفي] بصفة فيك [تحاول تغيرها|تحاولين تغيرينها].
+2 [اعترف|اعترفي] بخوف ما يعرفه عنك إلا قليل.
+2 [اعترف|اعترفي] بموقف كنت[|ي] [أنت الغلطان|أنتِ الغلطانة] فيه وما [اعتذرت|اعتذرتي].
+2 [اعترف|اعترفي] بشي [تغار|تغارين] منه أحيانًا.
+2 [اعترف|اعترفي] بشي [تبي تسمعه|تبين تسمعينه] من الناس أكثر.` },
+  s: { name: 'قصة', c: '#96104f', t: '#fff3f8', list: `
+1 [احك|احكي] لنا عن أكثر موقف محرج مر عليك.
+1 [احك|احكي] قصة اسمك: مين اختاره وليش؟
+1 [احك|احكي] عن أسوأ رحلة أو سفرة [عشتها|عشتيها].
+1 [احك|احكي] عن مصيبة [سويتها وأنت صغير|سويتيها وأنتِ صغيرة].
+1 [احك|احكي] عن أغرب صدفة صارت لك.
+1 [احك|احكي] عن معلمة ما [تنساها|تنسينها].
+1 [ابدأ|ابدئي] قصة خيالية بجملة، و{o} <يكمل|تكمل> بجملة، لين يخلص الوقت. @60
+2 [احك|احكي] عن يوم [تتمنى|تتمنين] يرجع بكل تفاصيله.
+2 [احك|احكي] عن شخص غيّر مسار حياتك.
+2 [احك|احكي] عن قرار صعب، ووش صار بعده.
+2 [احك|احكي] عن مرة [فشلت|فشلتي] فيها، ووش [تعلمت|تعلمتي].
+2 [احك|احكي] عن غرض [محتفظ|محتفظة] فيه وله ذكرى ما يعرفها أحد.
+2 [احك|احكي] عن مرة أحد وقف معك وما [توقعت|توقعتي] منه.
+2 [احك|احكي] كيف [تعرفت|تعرفتي] على {o} من وجهة نظرك.` },
+  b: { name: 'سوالف بنات', c: '#f56aa6', t: '#4d0729', list: `
+1 وش أول شي تسوينه لما تجهزين لمناسبة، ووش آخر شي؟
+1 كم مرة قلتي «ما عندي شي ألبسه» والدولاب مليان؟ احكي عن آخر مرة.
+1 وش أكثر شي في شنطتك ما له داعي، ومع ذلك ما تشيلينه؟
+1 صفي تنسيقة لبس كنتي تشوفينها قمة الأناقة، والحين تضحكين عليها.
+1 وريهم آخر صورة في جوالك واحكي قصتها، أو تخطي الكرت.
+1 اختاري لـ{o} لون وعطر ووردة يشبهونها، وقولي ليش.
+1 سوّي تعليق صوتي لروتينك الصباحي كأنك مشهورة. @40
+1 خططي مع {o} لطلعة بنات بميزانية خمسين ريال. @60
+1 قولي «خمس دقايق وأطلع» مثل ما تقولينها فعلًا، واعترفي كم تطول.
+2 متى حسيتي إن صديقتك صارت مثل أختك؟
+2 وش الشي اللي تقدرينه في صداقات البنات وما ينقال كثير؟
+2 قولي لـ{o} شي سوته لك وما نسيتيه.
+2 وش كنتي تتمنين أحد يقوله لك وأنتِ عمرك خمسة عشر؟
+2 مين المرأة اللي أثرت فيك أكثر شي، ووش أخذتي منها؟
+2 متى آخر مرة دلعتي نفسك بدون ما تحسين بالذنب؟` },
+  g: { name: 'توقّعي', c: '#ffc4dc', t: '#4d0729', list: `
+1 [توقع|توقعي]: وش <يطلب|تطلب> {o} من الكوفي؟
+1 [توقع|توقعي]: {o} <يحب|تحب> الليل أكثر ولا الصبح؟
+1 [توقع|توقعي]: وش أول تطبيق <يفتحه|تفتحه> {o} الصبح؟
+1 [توقع|توقعي]: كم تنبيه <يحط|تحط> {o} عشان <يصحى|تصحى>؟
+1 [توقع|توقعي]: وش الشي اللي ينرفز {o} بسرعة؟
+1 [توقع|توقعي]: لو {o} <كسب|كسبت> مليون، وش أول شي <يشتريه|تشتريه>؟
+1 [توقع|توقعي]: وش كان حلم {o} في الطفولة؟
+2 [توقع|توقعي]: وش أكثر شي <يقلق|تقلق> منه {o} هالفترة؟
+2 [توقع|توقعي]: وش الصفة اللي <يعتز|تعتز> فيها {o}؟
+2 [توقع|توقعي]: كيف <يحب|تحب> {o} الناس <يراضونه|يراضونها>؟
+2 [توقع|توقعي]: مين أقرب شخص لـ{o}؟
+2 [توقع|توقعي]: وش القرار اللي <يفكر|تفكر> فيه {o} من فترة؟
+2 [توقع|توقعي]: وش رأي {o} فيك أول ما عرفك؟
+2 [توقع|توقعي]: وش الشي اللي {o} <يحتاجه|تحتاجه> وما <يطلبه|تطلبه>؟` },
+  w: { name: 'لو خيّروك', c: '#d81f72', t: '#fff3f8', list: `
+1 بيت على البحر ولا بيت في الجبل؟ و[عط|عطي] السبب.
+1 [تعيش|تعيشين] بدون جوال شهر، ولا بدون قهوة وحلا سنة؟
+1 [ترجع|ترجعين] للماضي يوم، ولا [تشوف|تشوفين] المستقبل ساعة؟
+1 [تقرأ|تقرئين] أفكار الناس، ولا [تختفي|تختفين] متى ما [بغيت|بغيتي]؟
+1 سفرة مرتبة بالدقيقة، ولا سفرة بدون أي خطة؟
+1 [تاكل|تاكلين] نفس الوجبة كل يوم، ولا ما [تكرر|تكررين] وجبة أبدًا؟
+1 [تتقن|تتقنين] كل لغات العالم، ولا كل الآلات الموسيقية؟
+2 شغل [تحبه|تحبينه] براتب عادي، ولا شغل ما [تحبه|تحبينه] براتب ضعفين؟
+2 صديقة وحدة تعرف عنك كل شي، ولا عشر كل وحدة تعرف عنك شوي؟
+2 [تعرف|تعرفين] الحقيقة لو توجع، ولا [ترتاح|ترتاحين] بدونها؟
+2 [تنسى|تنسين] أسوأ ذكرى، ولا [تعيش|تعيشين] أحلى ذكرى مرة ثانية؟
+2 [تكون محبوب|تكونين محبوبة] من الكل، ولا مفهوم[|ة] من شخص واحد؟
+2 [تعتذر وأنت مو غلطان|تعتذرين وأنتِ مو غلطانة] عشان الود، ولا [تتمسك|تتمسكين] بموقفك؟
+2 [تبدأ|تبدئين] حياتك من جديد في مدينة ما يعرفك فيها أحد، ولا [تبقى|تبقين] قريب[|ة] من أهلك؟` }
+};
+const MOODS = { 1: 'خفيف وضحك', 2: 'أعمق', 0: 'خليط' };
+
+/* ============ أدوات ============ */
+const $ = id => document.getElementById(id);
+const num = n => n.toLocaleString('ar-EG');
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const shuffle = a => {
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+};
+const BUILT = {};
+for (const [cat, group] of Object.entries(CARDS))
+  group.list.trim().split('\n').forEach((line, i) => {
+    const [, level, text, , time] = line.match(/^(\d) (.*?)( @(\d+))?$/);
+    BUILT[cat + i] = { cat, level: +level, text: text + (cat === 'g' ? ' و{o} <يقول|تقول> لك الصح.' : ''), time: +time || 0 };
+  });
+
+/* ============ الحالة ============ */
+const KEY = 'ikshifi-v1', SKIPS = 3, SLOTS = 9;
+const fresh = () => ({
+  screen: 'setup',
+  players: [{ name: '', f: true }, { name: '', f: true }],
+  cats: Object.keys(CARDS), mood: 0, mine: [], draft: '', round: null
+});
+let S = fresh(), ticking;
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { /* بدون حفظ */ } };
+
+function fill(text, me, other) {
+  return text
+    .replace(/\[([^|\]]*)\|([^\]]*)\]/g, (_, m, f) => me.f ? f : m)
+    .replace(/<([^|>]*)\|([^>]*)>/g, (_, m, f) => other.f ? f : m)
+    .replaceAll('{o}', () => other.name);
+}
+const isMine = id => id.startsWith('mine');
+const getCard = id => isMine(id) ? S.round.mine[+id.slice(4)] : BUILT[id];
+const textOf = o => {
+  const c = getCard(o.id), P = S.round.players;
+  return isMine(o.id) ? c.text : fill(c.text, P[o.me], P[o.other]);
+};
+
+/* ============ العرض ============ */
+function render() {
+  save();
+  for (const id of ['setup', 'table', 'end']) $(id).hidden = S.screen !== id;
+  $('open').hidden = !(S.screen === 'table' && S.round.open);
+  ({ setup: drawSetup, table: drawTable, end: drawEnd })[S.screen]();
+}
+
+const chip = (key, label, on) => `<button data-k="${key}" aria-pressed="${on}">${label}</button>`;
+function drawSetup() {
+  $('cont').hidden = !S.round;
+  $('players').innerHTML = S.players.map((p, i) => `<div class="pl">
+    <input id="p${i}" data-i="${i}" maxlength="16" value="${esc(p.name)}" placeholder="اسم اللاعبة ${num(i + 1)}" aria-label="اسم اللاعبة ${num(i + 1)}">
+    <button data-del="${i}" aria-label="حذف اللاعبة" ${S.players.length < 3 ? 'disabled' : ''}>×</button></div>`).join('');
+  $('addP').disabled = S.players.length > 5;
+  $('cats').innerHTML = Object.entries(CARDS).map(([k, v]) => chip(k, v.name, S.cats.includes(k))).join('');
+  $('moods').innerHTML = Object.entries(MOODS).map(([k, v]) => chip(k, v, S.mood === +k)).join('');
+  $('newText').value = S.draft;
+  $('mine').innerHTML = S.mine.map((c, i) =>
+    `<li><span><b>${CARDS[c.cat].name}:</b> ${esc(c.text)}</span><button data-rm="${i}">حذف</button></li>`).join('');
+}
+
+function drawTable() {
+  const R = S.round, me = R.players[R.turn];
+  $('turn').textContent = `اكشفي يا ${me.name}`;
+  $('left').textContent = `باقي ${num(R.deck.length + R.slots.filter(Boolean).length)} كرت`;
+  $('grid').innerHTML = R.slots.map((id, i) => id
+    ? `<button data-slot="${i}" aria-label="كرت مقلوب ${num(i + 1)}"><svg aria-hidden="true"><use href="#back"/></svg></button>` : '<i></i>').join('');
+  $('scores').innerHTML = R.players.map((p, i) =>
+    `<span class="${i === R.turn ? 'on' : ''}">${esc(p.name)}: ${num(p.score)}</span>`).join('');
+  if (R.open) drawCard();
+}
+
+function drawCard() {
+  const R = S.round, c = getCard(R.open.id), g = CARDS[c.cat], me = R.players[R.turn];
+  $('card').style.cssText = `--c:${g.c};--t:${g.t}`;
+  $('cat').textContent = g.name;
+  $('who').textContent = me.name;
+  $('text').textContent = textOf(R.open);
+  if (!ticking) { $('timer').hidden = !c.time; $('timer').textContent = `ابدئي المؤقت: ${num(c.time)} ثانية`; }
+  $('skip').textContent = `تخطي (باقي ${num(me.skips)})`;
+  $('skip').disabled = !me.skips;
+  const on = R.favs.some(f => f.id === R.open.id);
+  $('fav').textContent = on ? 'محفوظ' : 'احفظي الكرت';
+  $('fav').setAttribute('aria-pressed', on);
+}
+
+function drawEnd() {
+  const R = S.round, top = Math.max(1, ...R.players.map(p => p.score));
+  $('rank').innerHTML = [...R.players].sort((a, b) => b.score - a.score).map(p =>
+    `<li><span>${esc(p.name)}</span><b style="width:${p.score / top * 100}%"></b><span>${num(p.score)}</span></li>`).join('');
+  $('favBox').hidden = !R.favs.length;
+  $('favs').innerHTML = R.favs.map(f =>
+    `<li><small>${CARDS[getCard(f.id).cat].name}، ${esc(R.players[f.me].name)}</small>${esc(textOf(f))}</li>`).join('');
+}
+
+/* ============ سير اللعب ============ */
+function deal() {
+  const ids = Object.keys(BUILT).filter(id => S.cats.includes(BUILT[id].cat) && (!S.mood || BUILT[id].level === S.mood));
+  const mine = S.mine.filter(c => S.cats.includes(c.cat));
+  if (!ids.length) return void ($('msg').textContent = 'اختاري نوع كروت واحد على الأقل');
+  $('msg').textContent = '';
+  const deck = shuffle([...ids, ...mine.map((_, i) => 'mine' + i)]);
+  S.round = {
+    players: S.players.map((p, i) => ({ name: p.name.trim() || `اللاعبة ${num(i + 1)}`, f: true, score: 0, skips: SKIPS })),
+    mine, slots: deck.splice(0, SLOTS), deck, turn: 0, open: null, favs: []
+  };
+  S.screen = 'table';
+  render(); scrollTo(0, 0);
+}
+
+function reveal(slot) {
+  const R = S.round, n = R.players.length;
+  if (R.open || !R.slots[slot]) return;
+  const other = (R.turn + 1 + Math.floor(Math.random() * (n - 1))) % n;
+  R.open = { id: R.slots[slot], slot, me: R.turn, other };
+  render();
+  const card = $('card');
+  card.style.animation = 'none'; card.offsetWidth; card.style.animation = '';
+  $('done').focus({ preventScroll: true });
+}
+
+function closeCard(done) {
+  const R = S.round;
+  if (!R?.open) return;
+  stopTimer();
+  const me = R.players[R.turn];
+  if (!done && !me.skips) return;
+  done ? me.score++ : me.skips--;
+  R.slots[R.open.slot] = R.deck.shift() ?? null;
+  R.open = null;
+  R.turn = (R.turn + 1) % R.players.length;
+  if (!R.slots.some(Boolean)) S.screen = 'end';
+  render();
+}
+
+function stopTimer() { clearInterval(ticking); ticking = null; }
+function startTimer() {
+  if (ticking) return;
+  const until = Date.now() + getCard(S.round.open.id).time * 1000;
+  const tick = () => {
+    const left = Math.ceil((until - Date.now()) / 1000);
+    $('timer').textContent = left > 0 ? num(left) : 'انتهى الوقت';
+    if (left <= 0) { clearInterval(ticking); navigator.vibrate?.(300); }
+  };
+  ticking = setInterval(tick, 200); tick();
+}
+
+/* ============ الأحداث ============ */
+const on = (id, type, fn) => $(id).addEventListener(type, fn);
+on('players', 'input', e => { S.players[e.target.dataset.i].name = e.target.value; save(); });
+on('players', 'click', e => {
+  const { del } = e.target.dataset;
+  if (!del) return;
+  S.players.splice(del, 1);
+  render();
+});
+on('addP', 'click', () => { S.players.push({ name: '', f: true }); render(); });
+on('cats', 'click', e => {
+  const k = e.target.dataset.k;
+  if (!k) return;
+  S.cats = S.cats.includes(k) ? S.cats.filter(c => c !== k) : [...S.cats, k];
+  render();
+});
+on('moods', 'click', e => { if (e.target.dataset.k) { S.mood = +e.target.dataset.k; render(); } });
+on('newText', 'input', e => { S.draft = e.target.value; save(); });
+on('addC', 'click', () => {
+  const text = S.draft.trim();
+  if (!text) return $('newText').focus();
+  S.mine.push({ cat: $('newCat').value, text, time: 0 });
+  S.draft = '';
+  render();
+});
+on('mine', 'click', e => { if (e.target.dataset.rm) { S.mine.splice(e.target.dataset.rm, 1); render(); } });
+on('go', 'click', deal);
+on('cont', 'click', () => { S.screen = 'table'; render(); scrollTo(0, 0); });
+on('grid', 'click', e => { const b = e.target.closest('[data-slot]'); if (b) reveal(+b.dataset.slot); });
+on('done', 'click', () => closeCard(true));
+on('skip', 'click', () => closeCard(false));
+on('timer', 'click', startTimer);
+on('fav', 'click', () => {
+  const R = S.round, i = R.favs.findIndex(f => f.id === R.open.id);
+  i < 0 ? R.favs.push({ ...R.open }) : R.favs.splice(i, 1);
+  render();
+});
+on('stop', 'click', () => { S.screen = 'end'; render(); scrollTo(0, 0); });
+on('again', 'click', () => { S.round = null; S.screen = 'setup'; render(); scrollTo(0, 0); });
+
+on('enter', 'click', () => { $('hello').hidden = true; scrollTo(0, 0); });
+
+/* ============ البداية ============ */
+$('petals').innerHTML = [6, 20, 34, 52, 67, 81, 94].map((x, i) =>
+  `<i class="petal" style="left:${x}%;animation-delay:-${i * 5 % 13}s"></i>`).join('');
+$('newCat').innerHTML = Object.entries(CARDS).map(([k, v]) => `<option value="${k}">${v.name}</option>`).join('');
+const boot = data => {
+  let old = data?.players ? data : null;
+  if (!old) try { old = JSON.parse(localStorage.getItem(KEY)); } catch { /* بداية جديدة */ }
+  S = Object.assign(fresh(), old);
+  if (old && !old.girls) S.cats = Object.keys(CARDS);      // حفظ قديم قبل نسخة البنات
+  S.girls = true;
+  for (const p of [...S.players, ...(S.round?.players || [])]) p.f = true;
+  $('hello').hidden = !!data?.players;                     // الترحيب مع كل فتح للصفحة
+  if (!data?.players && S.screen === 'table') S.screen = 'setup';
+  render();
+};
+const hot = window.claude?.hot;
+hot?.snapshot?.(() => S);
+hot?.ready ? hot.ready(boot) : boot(hot?.data);
+window.cardGame = { BUILT, fill };
+}
+</script>
+</body>
+</html>
